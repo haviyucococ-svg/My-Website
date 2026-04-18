@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>ARTSEE CAFE</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link 
+href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap
+" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-
+awesome/6.4.0/css/all.min.css">
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ font-family: 'Noto Serif', serif;
+ }
+ .landing-page {
+ width: 100%;
+ height: 100vh;
+ background-color: #5c4a3d; linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%),
+ url('https://images.arla.com/recordid/3ECF2C99-E577-4FB7-
+945858476BC0EAF1/coffee-with-chocolate-
+milk.jpg?width=1200&height=630&mode=crop&format=jpg');
+ background-repeat: no-repeat;
+ background-size: cover;
+ background-position: center;
+ display: flex;
+ flex-direction: column;
+ }
+ @media (min-width: 1024px) {
+ .landing-page {
+ background-size: contain;
+ }
+ }
+ header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 1rem 2rem;
+ flex-wrap: wrap;
+ gap: 1rem;
+ background-color: rgba(0, 0, 0, 0.3);
+ backdrop-filter: blur(2px);
+ position: fixed; top: 0;
+ left: 0;
+ width: 100%;
+ z-index: 100;
+ transition: transform 0.3s ease-in-out;
+ }
+ header.hide {
+ transform: translateY(-100%);
+ }
+ .about-section {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 100%;
+ min-height: 80vh;
+ padding: 4rem 4rem 2rem;
+ background-color: #d9c8b4;
+ position: relative;
+ }
+ .about-section::before {
+ content: '';
+ position: absolute;
+ top: 0; left: 0;
+ width: 100%;
+ height: 180px;
+ background: linear-gradient(to bottom, 
+ #5c4a3d 0%, 
+ #7d6b5a 25%, 
+ #b8a694 60%, 
+ #d9c8b4 100%
+ );
+ pointer-events: none;
+ z-index: 1;
+ }
+ .about-text {
+ flex: 1;
+ position: relative;
+ z-index: 2;
+ max-width: 900px;
+ }
+ .about-text h2 {
+ font-size: 3.5rem;
+ color: #3a2e20;
+ font-weight: bold;
+ display: block;
+ margin-bottom: 2rem; }
+ .about-text p {
+ font-size: 1.1rem;
+ line-height: 1.8;
+ color: #3a2e20;
+ margin-bottom: 1.5rem;
+ }
+ .logo-container {
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ }
+ .logo {
+ width: 60px;
+ height: 60px;
+ border-radius: 50%;
+ background-color: transparent; 
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ } .logo img {
+ width: 100%;
+ height: 100%;
+ object-fit: contain;
+ }
+ .brand-name {
+ color: #fff;
+ font-size: 2.5rem;
+ font-weight: bold;
+ letter-spacing: 2px;
+ border-bottom: 3px solid #fff;
+ }
+ nav {
+ display: flex;
+ gap: 1.5rem;
+ flex-wrap: wrap;
+ }
+ nav a {
+ color: #fff;
+ text-decoration: none;
+ font-size: 1.1rem;
+ padding: 0.5rem 1.2rem;
+ border: 2px solid #fff; border-radius: 25px;
+ transition: all 0.3s ease;
+ cursor: pointer;
+ }
+ nav a:hover {
+ background-color: #fff;
+ color: #5c4a3d;
+ }
+ @media (max-width: 768px) {
+ .brand-name {
+ font-size: 1.8rem;
+ }
+ nav a {
+ font-size: 1rem;
+ padding: 0.4rem 1rem;
+ }
+ .about-section {
+ padding: 4rem 1.5rem 2rem;
+ }
+ .about-text h2 {
+ font-size: 2.5rem;
+ }
+ .about-text p {
+ font-size: 1rem; }
+ }
+ .contact-panel {
+ position: fixed;
+ top: 0;
+ right: -350px; 
+ width: 350px;
+ height: 100vh;
+ background-color: #3a2e20;
+ color: #fff;
+ padding: 2rem;
+ z-index: 101;
+ transition: right 0.3s ease-in-out;
+ display: flex;
+ flex-direction: column;
+ gap: 1.5rem;
+ }
+ .contact-panel.active {
+ right: 0; 
+ }
+ .close-btn {
+ align-self: flex-end;
+ background: none; border: none;
+ color: #fff;
+ font-size: 1.5rem;
+ cursor: pointer;
+ }
+ .contact-panel h3 {
+ font-size: 2rem;
+ border-bottom: 2px solid #fff;
+ padding-bottom: 0.5rem;
+ }
+ .contact-info p {
+ line-height: 1.8;
+ font-size: 1.1rem;
+ }
+ .overlay {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background-color: rgba(0,0,0,0.5);
+ z-index: 100;
+ display: none; }
+ .overlay.active {
+ display: block;
+ }
+ .banner-carousel {
+ max-width: 900px;
+ margin: 0 auto 2rem auto;
+ overflow: hidden;
+ border-radius: 8px;
+ box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+ }
+ .carousel-slides {
+ display: flex;
+ width: 100%;
+ transition: transform 1.2s ease-in-out;
+ }
+ .carousel-slide {
+ width: 100%;
+ flex-shrink: 0;
+ display: block;
+ } .carousel-img {
+ width: 100%;
+ height: auto;
+ display: block;
+ }
+ .products-section {
+ width: 100%;
+ padding: 3rem 1.5rem 4rem;
+ background-color: #f5ebe0;
+ text-align: center;
+ }
+ .section-title {
+ font-size: 3rem;
+ color: #3a2e20;
+ font-weight: bold;
+ margin-bottom: 2rem;
+ }
+ .menu-banner {
+ max-width: 900px;
+ margin: 0 auto 1.5rem auto;
+ border-radius: 8px;
+ overflow: hidden;
+ box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+ .banner-img {
+ width: 100%;
+ height: auto;
+ }
+ .menu-category {
+ max-width: 900px;
+ margin: 0 auto 2rem auto;
+ background-color: #fff;
+ border-radius: 8px;
+ overflow: hidden;
+ box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+ }
+ .category-header {
+ width: 100%;
+ }
+ .category-img {
+ width: 100%;
+ height: auto;
+ }
+ .footer { background-color: #3a2e20;
+ color: #fff;
+ padding: 3rem 0 0;
+ margin-top: 2rem;
+ }
+ .footer-container {
+ width: 90%;
+ max-width: 1200px;
+ margin: 0 auto;
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ gap: 2rem;
+ }
+ .footer-col h3 {
+ font-size: 1.3rem;
+ margin-bottom: 1.2rem;
+ color: #d9c8b4;
+ }
+ .footer-col ul {
+ list-style: none;
+ }
+ .footer-col ul li { margin-bottom: 0.8rem;
+ }
+ .footer-col ul li a {
+ color: #f5ebe0;
+ text-decoration: none;
+ transition: all 0.3s ease;
+ }
+ .footer-col ul li a:hover {
+ color: #fff;
+ padding-left: 5px;
+ }
+ .footer-col p {
+ margin-bottom: 0.8rem;
+ color: #f5ebe0;
+ line-height: 1.6;
+ }
+ .footer-col i {
+ margin-right: 10px;
+ color: #d9c8b4;
+ }
+ .social-links { display: flex;
+ gap: 1rem;
+ margin-top: 1rem;
+ }
+ .social-links a {
+ display: inline-block;
+ width: 40px;
+ height: 40px;
+ background-color: #5c4a3d;
+ color: #fff;
+ text-align: center;
+ line-height: 40px;
+ border-radius: 50%;
+ font-size: 1.2rem;
+ transition: all 0.3s ease;
+ }
+ .social-links a:hover {
+ background-color: #d9c8b4;
+ color: #3a2e20;
+ }
+ .footer-bottom {
+ text-align: center;
+ padding: 1.5rem 0; margin-top: 2rem;
+ border-top: 1px solid #5c4a3d;
+ color: #d9c8b4;
+ }
+ </style>
+</head>
+<body>
+ <div class="landing-page">
+ <header id="main-header">
+ <div class="logo-container">
+ <div class="logo">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Logo.jpg" 
+alt="ARTSEE CAFE Logo">
+ </div>
+ <h1 class="brand-name">ARTSEE CAFE</h1>
+ </div>
+ <nav>
+ <a href="#">HOME</a>
+ <a href="#about-us">ABOUT US</a>
+ <a href="#products">PRODUCTS</a>
+ <a id="contact-trigger">CONTACTS</a>
+ </nav>
+ </header>
+ </div>
+ <div class="overlay" id="overlay"></div> <div class="contact-panel" id="contact-panel">
+ <button class="close-btn" id="close-btn">&times;</button>
+ <h3>Contact Us</h3>
+ <div class="contact-info">
+ <p><strong>Address:</strong> Sitio Lomboy, Brgy. Indahag, Cagayan de Oro, 
+Philippines, 9000</p>
+ <p><strong>Phone:</strong> (088) 557 8253</p>
+ <p><strong>Email:</strong> artseecafecommunications@gmail.com</p>
+ <p><strong>Instagram:</strong> https://www.instagram.com/artseecafe_cdo</p>
+ </div>
+ </div>
+ <section id="about-us" class="about-section">
+ <div class="about-text">
+ <h2>About Us</h2>
+ <p>Artsee Cafe: Where Coffee Meets Creativity</p>
+ <p>At Artsee Cafe, we believe that art isn't just something you hang on a wall — it's 
+part of everyday life. Founded in 2024, we started with a simple idea: to create a space 
+where great coffee and creative expression go hand in hand.</p>
+ <p>Our name, "Artsee," is a play on words — it's about seeing art in the little things, 
+being seen by the community around you, and looking at the world with fresh eyes. 
+Whether you're an artist looking for a workspace, a coffee lover seeking a cozy corner, or 
+someone who just wants to explore local talent, you belong here.</p>
+ <p>We serve carefully sourced coffee and homemade treats, but our menu extends 
+beyond food and drink. Our walls rotate with works from emerging local artists, we host 
+weekly art workshops, and we provide a platform for creators to showcase and sell their 
+craft. For us, supporting artists isn't just an add-on — it's at the heart of what we do.</p>
+ <p>Come for the coffee, stay for the inspiration. We can't wait to welcome you.</p>
+ </div> </section>
+ <section id="products" class="products-section">
+ <h2 class="section-title">Our Menu</h2>
+ <div class="banner-carousel">
+ <div class="carousel-slides">
+ <div class="carousel-slide active">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Frappe.jpg" 
+alt="Frappe" class="carousel-img">
+ </div>
+ <div class="carousel-slide">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Drinks.jpg" 
+alt="New Banner" class="carousel-img">
+ </div>
+ <div class="carousel-slide">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Frappe.jpg" 
+alt="Frappe" class="carousel-img">
+ </div>
+ </div>
+ </div>
+ <div class="menu-banner">
+ <div class="category-header">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Hungery%3F.jpg" 
+alt="Image 3" class="category-img">
+ </div> </div>
+ <div class="menu-category">
+ <div class="category-header">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Breakfast.jpg" 
+alt="Image 4" class="category-img">
+ </div>
+ </div>
+ <div class="menu-category">
+ <div class="category-header">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Meal.jpg" alt="Image 
+5" class="category-img">
+ </div>
+ </div>
+ <div class="menu-category">
+ <div class="category-header">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Pasta.jpg" alt="Image 
+6" class="category-img"> 
+ </div>
+ </div>
+ <div class="menu-category">
+ <div class="category-header">
+ <img src="https://github.com/jabaabulagcoc/Logo/raw/main/Beverages.jpg" 
+alt="Image 7" class="category-img"> 
+ </div>
+ </div>
+ </section> <footer class="footer">
+ <div class="footer-container">
+ <div class="footer-col">
+ <h3>Quick Links</h3>
+ <ul>
+ <li><a href="#">Home</a></li>
+ <li><a href="#about-us">About Us</a></li>
+ <li><a href="#products">Menu</a></li>
+ <li><a href="#">Privacy Policy</a></li>
+ </ul>
+ </div>
+ <div class="footer-col">
+ <h3>Contact Us</h3>
+ <p><i class="fas fa-map-marker-alt"></i> Sitio Lomboy, Brgy. Indahag, Cagayan de 
+Oro</p>
+ <p><i class="fas fa-phone"></i> (088) 557 8253</p>
+ <p><i class="fas fa-envelope"></i> artseecafecommunications@gmail.com</p>
+ </div>
+ <div class="footer-col">
+ <h3>Follow Us</h3>
+ <div class="social-links">
+ <a href="https://www.instagram.com/artseecafe_cdo" target="_blank"><i 
+class="fab fa-instagram"></i></a>
+ <a href="https://www.facebook.com/share/17AmtUvmd6/"><i class="fab fa-
+facebook"></i></a>
+ </div>
+ </div> </div>
+ <div class="footer-bottom">
+ <p>&copy; 2024 ARTSEE CAFE. All Rights Reserved.</p>
+ </div>
+ </footer>
+ <script>
+ /* ── header-script.js ── */
+ let lastScrollTop = 0;
+ const header = document.getElementById('main-header');
+ window.addEventListener('scroll', function () {
+ let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+ if (scrollTop > lastScrollTop) {
+ header.classList.add('hide');
+ } else {
+ header.classList.remove('hide');
+ }
+ lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+ }, false);
+ /* ── contact-panel-script.js ── */
+ const contactTrigger = document.getElementById('contact-trigger');
+ const contactPanel = document.getElementById('contact-panel');
+ const closeBtn = document.getElementById('close-btn');
+ const overlay = document.getElementById('overlay'); function openPanel() {
+ contactPanel.classList.add('active');
+ overlay.classList.add('active');
+ document.body.style.overflow = 'hidden';
+ }
+ function closePanel() {
+ contactPanel.classList.remove('active');
+ overlay.classList.remove('active');
+ document.body.style.overflow = 'auto';
+ }
+ contactTrigger.addEventListener('click', openPanel);
+ closeBtn.addEventListener('click', closePanel);
+ overlay.addEventListener('click', closePanel);
+ /* ── carousel-script.js ── */
+ let currentSlide = 0;
+ const slides = document.querySelectorAll('.carousel-slide');
+ const slidesContainer = document.querySelector('.carousel-slides');
+ const totalSlides = slides.length;
+ setInterval(() => {
+ currentSlide++;
+ slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`; if (currentSlide === totalSlides - 1) {
+ setTimeout(() => {
+ slidesContainer.style.transition = 'none';
+ currentSlide = 0;
+ slidesContainer.style.transform = 'translateX(0)';
+ setTimeout(() => {
+ slidesContainer.style.transition = 'transform 1.2s ease-in-out';
+ }, 50);
+ }, 1200);
+ }
+ }, 4000);
+ </script>
+</body>
+</html>
